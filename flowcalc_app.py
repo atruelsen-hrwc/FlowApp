@@ -16,8 +16,7 @@ import streamlit as st
 st.set_page_config(page_title="Flow Data Processing Tool", layout="wide")
 
 st.markdown(
-    "<h1 style='text-align: center;'>Flow Data Processing Tool</h1>"
-    "<p style='text-align: center;'>Created by: Lute Smith, Last Updated: 06/17/2026</p>",
+    "<h1 style='text-align: center;'>Flow Data Processing Tool</h1>",
     unsafe_allow_html=True,
 )
 

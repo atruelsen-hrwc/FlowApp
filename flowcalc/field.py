@@ -52,6 +52,19 @@ def flowcalc_trapezoidal(data: pd.DataFrame) -> float | str:
     if n == 0:
         return 0.0
 
+    # The mid-section method requires verticals to be ordered along the
+    # transect, since each vertical's assigned width is derived from its
+    # immediate neighbors. Nothing upstream guarantees the rows for a
+    # given ParentGlobalID arrive in that order (e.g. Survey123 export
+    # order can differ from field-collection/distance order), so sort
+    # explicitly here rather than assuming it.
+    sort_idx = np.argsort(distance)
+    distance = distance[sort_idx]
+    depth = depth[sort_idx]
+    velocity = velocity[sort_idx]
+    edgemin = edgemin[sort_idx]
+    edgemax = edgemax[sort_idx]
+
     # --- Length assigned to each vertical (mid-section method) ---
     length = np.zeros(n, dtype=float)
 
